@@ -2202,3 +2202,18 @@ body:has(.app-shell.night-mode) { background: #091722; }
 .night-mode .add-steps-button,
 .night-mode .buddy-link,
 .night-mode .freeze-top-link { color: #32c2f2; }
+
+.map-street-label { padding: 2px 3px; color: #667c84; background: #f7faf4c9; border-radius: 2px; font-size: 6px; letter-spacing: .45px; white-space: nowrap; }
+.route-map-compact .map-label { font-size: 6px; }
+.route-map-compact .map-street-label { font-size: 5px; }
+.step-target-input button:disabled,
+.step-target-input input:disabled,
+.return-switch:disabled { opacity: .55; cursor: not-allowed; }
+.status-unlocked { color: #176f61; background: #e6f4ee; }
+.profile-photo-input { display: none; }
+.route-preference-field { display: grid; gap: 6px; color: #667569; font-size: 9px; font-weight: 700; letter-spacing: .4px; }
+.route-preference-field select { width: 100%; padding: 10px; color: #405046; background: #fbfcf9; border: 1px solid #e5eae2; border-radius: 3px; font-size: 11px; font-weight: 400; letter-spacing: 0; }
+.night-mode .map-street-label { color: #d7e8ee; background: #183448d9; }
+.night-mode .route-preference-field { color: #d0e0e5; }
+.night-mode .route-preference-field select { color: #edf6f8; background: #203d51; border-color: #537287; }
+.night-mode .status-unlocked { color: #a4e7d2; background: #254c4c; }

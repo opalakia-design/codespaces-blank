@@ -36,13 +36,13 @@ import {
 import './App.css'
 
 const routes = [
-  { name: 'The little loop', area: 'Syntagma · Plaka', distance: '2.4 km', steps: '3,200', time: '32 min', stop: 'Grigoris Syntagma', color: 'lime', luckyOffer: { meters: 50, prize: 'Free fresh-squeezed juice', code: 'GRIGORIS-50', chance: 'Sponsor-set odds' } },
-  { name: 'A garden detour', area: 'Kolonaki · National Garden', distance: '3.8 km', steps: '5,100', time: '48 min', stop: 'Line Athens', color: 'pink' },
-  { name: 'Sea-level reset', area: 'Koukaki · Thissio', distance: '5.2 km', steps: '7,000', time: '65 min', stop: 'Ohh Boy', color: 'blue' },
+  { name: 'The little loop', area: 'Syntagma · Plaka', distance: '2.4 km', steps: '3,200', time: '32 min', stop: 'Grigoris Syntagma', color: 'lime', mapPath: 'M158 270c46-9 68-53 118-52 42 1 36 42 83 38 44-4 38-79 84-88 43-8 57 33 91 19 29-11 42-49 73-59', mapReturnPath: 'M621 98c-30 30-42 68-84 74-43 7-58 58-104 70-42 11-68-10-109 3-44 14-83 30-166 25', mapLabels: [{ name: 'SYNTAGMA', left: '12%', top: '69%' }, { name: 'PLAKA', left: '57%', top: '72%' }, { name: 'MITROPOLEOS ST', left: '32%', top: '43%', street: true }, { name: 'ERMOU ST', left: '67%', top: '54%', street: true }], luckyOffer: { meters: 50, prize: 'Free fresh-squeezed juice', code: 'GRIGORIS-50', chance: 'Sponsor-set odds' } },
+  { name: 'A garden detour', area: 'Kolonaki · National Garden', distance: '3.8 km', steps: '5,100', time: '48 min', stop: 'Line Athens', color: 'pink', mapPath: 'M104 290c35-28 68-18 91-50 24-34 9-75 51-95 36-17 68 20 101 4 41-20 23-67 68-82 40-9 73 18 105-2 32-19 26-44 64-45', mapReturnPath: 'M584 20c-4 47-16 83-55 103-36 19-44 65-85 75-44 10-60-16-95 3-37 20-30 58-75 72-40 12-91-12-143 17', mapLabels: [{ name: 'KOLONAKI', left: '12%', top: '69%' }, { name: 'NATIONAL GARDEN', left: '61%', top: '22%' }, { name: 'VASILISSIS SOFIAS AVE', left: '29%', top: '37%', street: true }, { name: 'ILIAS LALOU ST', left: '58%', top: '63%', street: true }] },
+  { name: 'Sea-level reset', area: 'Koukaki · Thissio', distance: '5.2 km', steps: '7,000', time: '65 min', stop: 'Ohh Boy', color: 'blue', mapPath: 'M92 75c39 15 41 61 74 77 28 14 66-4 89 21 24 27 3 65 34 85 34 22 82-8 111 15 30 24 18 74 59 83 43 9 78-36 115-19 32 14 40 51 84 54', mapReturnPath: 'M658 391c-42-30-63-47-98-44-44 4-65 28-105 11-43-18-32-66-70-83-37-17-76 13-111-8-36-21-26-64-58-83-33-19-76-2-104-26-29-24-24-56-53-82', mapLabels: [{ name: 'KOUKAKI', left: '12%', top: '18%' }, { name: 'THISSIO', left: '70%', top: '76%' }, { name: 'DIONYSIOU AREOPAGITOU', left: '29%', top: '67%', street: true }, { name: 'APOSTOLOU PAVLOU ST', left: '53%', top: '39%', street: true }] },
 ]
 
 const people = [
-  { name: 'Nina', age: 27, detail: 'Ceramicist · Plaka', bio: 'Looking for the long way home, always.', image: 'photo-1534528741775-53994a69daeb', interests: ['Slow mornings', 'Dogs', 'Jazz'] },
+  { name: 'Nina', age: 27, detail: 'Ceramicist · Plaka', bio: 'Looking for the long way home, always.', image: 'photo-1488426862026-3ee34a7d66df', interests: ['Slow mornings', 'Dogs', 'Jazz'] },
   { name: 'Alex', age: 29, detail: 'Architect · Pangrati', bio: 'I know a shortcut, but let’s not take it.', image: 'photo-1500648767791-00dcc994a43e', interests: ['Architecture', 'Coffee', 'Hikes'] },
   { name: 'Maya', age: 26, detail: 'Researcher · Exarchia', bio: 'Collecting bookstores and steps.', image: 'photo-1531123897727-8f129e1688ce', interests: ['Books', 'Cats', 'Live music'] },
 ]
@@ -78,14 +78,14 @@ function ageGroupFor(age) {
 }
 
 const conversations = [
-  { name: 'Nina', image: people[0].image, preview: 'That little coffee stop sounds perfect ☀', time: '10:42', unread: true, messages: [{ author: 'them', text: 'Hi Elena! I found a lovely little loop near Plaka.', time: '10:31' }, { author: 'me', text: 'That sounds lovely. I could use a coffee stop too.', time: '10:36' }, { author: 'them', text: 'That little coffee stop sounds perfect ☀', time: '10:42' }] },
+  { name: 'Nina', image: people[0].image, preview: 'That little coffee stop sounds perfect ☀', time: '10:42', unread: true, messages: [{ author: 'them', text: 'Hi! I found a lovely little loop near Plaka.', time: '10:31' }, { author: 'me', text: 'That sounds lovely. I could use a coffee stop too.', time: '10:36' }, { author: 'them', text: 'That little coffee stop sounds perfect ☀', time: '10:42' }] },
   { name: 'Alex', image: people[1].image, preview: 'I know a quiet route by the gardens', time: 'Yesterday', unread: true, messages: [{ author: 'them', text: 'I know a quiet route by the gardens if you’re up for it.', time: 'Yesterday' }] },
   { name: 'Maya', image: people[2].image, preview: 'See you Saturday!', time: 'Sun', unread: false, messages: [{ author: 'me', text: 'Shall we meet around the National Garden?', time: 'Sun' }, { author: 'them', text: 'See you Saturday!', time: 'Sun' }] },
 ]
 
 const promotions = [
-  { brand: 'Mokka Coffee', offer: 'A freddo on us', note: 'On your next completed streak', image: 'photo-1445116572660-236099ec97a0', category: 'COFFEE · MONASTIRAKI', color: 'mokka' },
-  { brand: 'Line Athens', offer: '15% off your first pour', note: 'A little treat for your next walk', image: 'photo-1514933651103-005eec06c04b', category: 'WINE BAR · PSYRRI', color: 'line' },
+  { brand: 'Mokka Coffee', offer: 'A freddo on us', note: 'On your next completed streak', image: 'photo-1445116572660-236099ec97a0', category: 'COFFEE · MONASTIRAKI', color: 'mokka', milestone: 5 },
+  { brand: 'Line Athens', offer: '15% off your first pour', note: 'A little treat for your next walk', image: 'photo-1514933651103-005eec06c04b', category: 'WINE BAR · PSYRRI', color: 'line', milestone: 10 },
 ]
 
 const extraRewards = [
@@ -125,10 +125,10 @@ function readSavedTheme() {
   }
 }
 
-function RouteMap({ compact = false, shopName = 'Local partner stop', circular = false, showPartnerStop = false }) {
+function RouteMap({ route, compact = false, shopName = 'Local partner stop', circular = false, showPartnerStop = false }) {
   return (
     <div className={`route-map ${compact ? 'route-map-compact' : ''} ${circular ? 'route-map-circular' : 'route-map-one-way'}`}>
-      <svg viewBox="0 0 760 380" role="img" aria-label={`${circular ? 'Circular' : 'One-way'} walking route through central Athens${showPartnerStop ? ` with an offer stop at ${shopName}` : ''}`}>
+      <svg viewBox="0 0 760 380" role="img" aria-label={`${route?.name || 'Walking route'} through ${route?.area || 'central Athens'}${circular ? ', circular' : ', one way'}${showPartnerStop ? ` with an offer stop at ${shopName}` : ''}`}>
         <rect width="760" height="380" fill="#e9eee5" />
         <path className="park" d="M500 0h260v104l-66 37-54-12-47 34-48-14-36-63z" />
         <path className="water" d="M0 315c85-24 125-14 189 3s95 12 156-5" />
@@ -139,16 +139,13 @@ function RouteMap({ compact = false, shopName = 'Local partner stop', circular =
           <path d="M-20 127 785 97M-10 212 785 180M-30 297 790 265M125-20l35 425M276-10l20 410M445-20l-7 420M565-10l42 400M690-20l36 420" />
           <path d="m0 72 760 238M0 340 750 63" />
         </g>
-        <path className="route-shadow" d="M158 270c46-9 68-53 118-52 42 1 36 42 83 38 44-4 38-79 84-88 43-8 57 33 91 19 29-11 42-49 73-59" />
-        <path className="route-line" d="M158 270c46-9 68-53 118-52 42 1 36 42 83 38 44-4 38-79 84-88 43-8 57 33 91 19 29-11 42-49 73-59" />
-        {circular && <path className="route-return-line" d="M621 98c-30 30-42 68-84 74-43 7-58 58-104 70-42 11-68-10-109 3-44 14-83 30-166 25" />}
+        <path className="route-shadow" d={route?.mapPath} />
+        <path className="route-line" d={route?.mapPath} />
+        {circular && <path className="route-return-line" d={route?.mapReturnPath} />}
       </svg>
+      {route?.mapLabels?.map((label) => <span key={label.name} className={`map-label ${label.street ? 'map-street-label' : ''}`} style={{ left: label.left, top: label.top }}>{label.name}</span>)}
       {!compact && <>
         <span className={`map-route-mode ${circular ? 'is-circular' : 'is-one-way'}`}>{circular ? <RefreshCw size={12} /> : <ArrowUpRight size={12} />} {circular ? 'CIRCULAR ROUTE' : 'ONE-WAY ROUTE'}</span>
-        <span className="map-label map-label-1">SYNTAGMA</span>
-        <span className="map-label map-label-2">PLAKA</span>
-        <span className="map-label map-label-3">NATIONAL GARDEN</span>
-        <span className="map-label map-label-4">MONASTIRAKI</span>
         <span className="map-pin map-pin-start"><Navigation size={15} fill="currentColor" /></span>
         {showPartnerStop && <><span className="map-pin map-pin-shop"><MapPin size={16} fill="currentColor" /></span><span className="map-stop-label"><span className="stop-dot" /> {shopName}</span></>}
         <span className="map-caption"><Sun size={14} /> 23° and lovely out</span>
@@ -174,6 +171,8 @@ function GoalPicker({ onChoose }) {
 function App() {
   const [activeTab, setActiveTab] = useState('home')
   const [targetSteps, setTargetSteps] = useState(3200)
+  const [walkTargetSteps, setWalkTargetSteps] = useState(3200)
+  const [completedWalkSteps, setCompletedWalkSteps] = useState(0)
   const [returnEnabled, setReturnEnabled] = useState(true)
   const [goal, setGoalValue] = useState(10)
   const [steps, setSteps] = useState(3850)
@@ -200,25 +199,46 @@ function App() {
   const [freezeMessage, setFreezeMessage] = useState('')
   const [toast, setToast] = useState('')
   const [profileSaved, setProfileSaved] = useState(false)
+  const [profileName, setProfileName] = useState('Elena P.')
+  const [profileDraft, setProfileDraft] = useState({
+    name: 'Elena P.',
+    occupation: 'Creative producer',
+    address: 'Pangrati, Athens',
+    bio: 'Usually taking the scenic route. Into old bookstores, live music, my very opinionated cat, and finding the best freddo in Athens.',
+  })
+  const [profilePhoto, setProfilePhoto] = useState('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=180&h=180&q=85')
   const [profileVerified, setProfileVerified] = useState(false)
   const [ageAccess, setAgeAccess] = useState('locked')
   const [birthDate, setBirthDate] = useState('')
   const [ageDocumentName, setAgeDocumentName] = useState('')
   const [ageVerificationMessage, setAgeVerificationMessage] = useState('')
   const [scheduleSent, setScheduleSent] = useState(false)
+  const [scheduleDate, setScheduleDate] = useState(() => new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().slice(0, 10))
+  const [scheduleTime, setScheduleTime] = useState('10:30')
+  const [scheduleRouteSteps, setScheduleRouteSteps] = useState('3200')
   const [chatItems, setChatItems] = useState(conversations)
   const [incomingLikes, setIncomingLikes] = useState(people)
   const [matchedPerson, setMatchedPerson] = useState(people[0])
   const [activeChat, setActiveChat] = useState('')
   const [draftMessage, setDraftMessage] = useState('')
+  const [routeDistancePreference, setRouteDistancePreference] = useState('any')
   const [personIndex, setPersonIndex] = useState(0)
   const swipeStartX = useRef(null)
+  const photoInputRef = useRef(null)
+  const routeSelectionSteps = walkStarted ? walkTargetSteps : targetSteps
   const selectedRoute = routes.reduce((closestIndex, route, index) => {
     const routeSteps = Number(route.steps.replace(',', ''))
     const closestSteps = Number(routes[closestIndex].steps.replace(',', ''))
-    return Math.abs(routeSteps - targetSteps) < Math.abs(closestSteps - targetSteps) ? index : closestIndex
+    return Math.abs(routeSteps - routeSelectionSteps) < Math.abs(closestSteps - routeSelectionSteps) ? index : closestIndex
   }, 0)
   const currentRoute = routes[selectedRoute]
+  const visibleRoutes = routes.filter((route) => {
+    const distance = Number.parseFloat(route.distance)
+    if (routeDistancePreference === 'short') return distance <= 3
+    if (routeDistancePreference === 'medium') return distance > 3 && distance <= 5
+    if (routeDistancePreference === 'long') return distance > 5
+    return true
+  })
   const outboundSteps = returnEnabled ? Math.ceil(targetSteps / 2) : targetSteps
   const returnSteps = returnEnabled ? targetSteps - outboundSteps : 0
   const plannedDistanceKm = (targetSteps / 1300).toFixed(1)
@@ -232,6 +252,7 @@ function App() {
   const stepsTowardNextGift = goalSteps % SPONSOR_GIFT_STEP_INTERVAL
   const stepsUntilNextGift = SPONSOR_GIFT_STEP_INTERVAL - stepsTowardNextGift
   const nextSponsorGift = sponsorGifts[unlockedGifts.length % sponsorGifts.length]
+  const unlockedPerks = promotions.filter((offer) => streak >= offer.milestone).length
   const progress = Math.min(100, Math.round((streak / goal) * 100))
   const socialLocked = ['people', 'likes', 'messages'].includes(activeTab) && ageAccess !== 'verified'
 
@@ -248,13 +269,18 @@ function App() {
     }
   }, [nightMode])
 
+  useEffect(() => () => {
+    if (profilePhoto.startsWith('blob:')) URL.revokeObjectURL(profilePhoto)
+  }, [profilePhoto])
+
   function setGoal(nextGoal) {
     if (streak > 0) {
       showToast(`Your ${goal}-day goal is locked until this streak ends.`)
-      return
+      return false
     }
     setGoalValue(nextGoal)
     setLastStreakTripAt(null)
+    return true
   }
 
   function failGoal() {
@@ -272,8 +298,9 @@ function App() {
   }
 
   function completeWalk() {
-    const routeSteps = targetSteps
+    const routeSteps = walkTargetSteps
     const now = Date.now()
+    setCompletedWalkSteps(routeSteps)
     setWalkStarted(false)
     setRouteProgressSteps(0)
     if (!streakFrozen && lastStreakTripAt !== null && now - lastStreakTripAt < STREAK_TRIP_INTERVAL_MS) {
@@ -314,7 +341,7 @@ function App() {
       setModal('reward')
     } else {
       setLifetimeSteps((value) => value + routeSteps)
-      setSteps((value) => value + Number(currentRoute.steps.replace(',', '')))
+      setSteps((value) => value + routeSteps)
       setGoalSteps((value) => value + routeSteps)
       setStreak(newStreak)
       setModal('route-complete')
@@ -324,19 +351,20 @@ function App() {
   function handleWalkButton() {
     if (!walkStarted) {
       setRouteProgressSteps(0)
+      setWalkTargetSteps(targetSteps)
       setWalkStarted(true)
       setLuckyRedeemed(false)
       showToast(currentRoute.luckyOffer ? 'Lucky route started. A partner offer is ahead.' : 'Your route is ready. Enjoy the walk.')
       return
     }
-    if (routeProgressSteps >= targetSteps) completeWalk()
+    if (routeProgressSteps >= walkTargetSteps) completeWalk()
     else setModal('stop-route')
   }
 
   function logRouteProgress() {
-    const updatedProgress = Math.min(targetSteps, routeProgressSteps + 500)
+    const updatedProgress = Math.min(walkTargetSteps, routeProgressSteps + 500)
     setRouteProgressSteps(updatedProgress)
-    if (updatedProgress >= targetSteps) showToast('Destination reached. Finish your route to count it.')
+    if (updatedProgress >= walkTargetSteps) showToast('Destination reached. Finish your route to count it.')
   }
 
   function confirmStopRoute() {
@@ -371,7 +399,13 @@ function App() {
       return
     }
     if (freezeReason === 'Bad weather') {
-      setFreezeMessage('Select another reason for streak freeze')
+      setStreakFrozen(true)
+      setFreezeMessage('Forecast checked. Your streak is safely paused for today.')
+      setTimeout(() => {
+        setModal('')
+        setFreezeMessage('')
+        setFreezeReason('')
+      }, 1400)
       return
     }
     const remainingPasses = freezePasses[freezeReason]
@@ -411,6 +445,10 @@ function App() {
   function matchBack(person) {
     setMatchedPerson(person)
     setIncomingLikes((likes) => likes.filter((like) => like.name !== person.name))
+    setChatItems((items) => items.some((chat) => chat.name === person.name) ? items : [
+      ...items,
+      { name: person.name, image: person.image, preview: 'You matched! Say hello.', time: 'now', unread: false, messages: [] },
+    ])
     setModal('match')
   }
 
@@ -431,6 +469,70 @@ function App() {
       messages: [...chat.messages, { author: 'me', text, time: 'now' }],
     } : chat))
     setDraftMessage('')
+    window.setTimeout(() => {
+      const reply = 'That sounds lovely! What day works for you? We could meet near the National Garden.'
+      setChatItems((items) => items.map((chat) => chat.name === activeChat ? {
+        ...chat,
+        preview: reply,
+        time: 'now',
+        messages: [...chat.messages, { author: 'them', text: reply, time: 'now' }],
+      } : chat))
+    }, 650)
+  }
+
+  function startScheduleWithMatch() {
+    setChatItems((items) => items.some((chat) => chat.name === matchedPerson.name) ? items : [
+      ...items,
+      { name: matchedPerson.name, image: matchedPerson.image, preview: 'You matched! Say hello.', time: 'now', unread: false, messages: [] },
+    ])
+    setActiveChat(matchedPerson.name)
+    setScheduleSent(false)
+    setModal('schedule')
+  }
+
+  function sendWalkInvite() {
+    if (activeChat) {
+      const selectedWalk = routes.find((route) => Number(route.steps.replace(',', '')) === Number(scheduleRouteSteps))
+      const invite = `Walk invite: ${scheduleDate} at ${scheduleTime} · ${selectedWalk?.name || 'The little loop'} (${selectedWalk?.distance || '2.4 km'}).`
+      setChatItems((items) => items.map((chat) => chat.name === activeChat ? {
+        ...chat,
+        preview: invite,
+        time: 'now',
+        messages: [...chat.messages, { author: 'me', text: invite, time: 'now' }],
+      } : chat))
+      window.setTimeout(() => {
+        const reply = 'That works for me! Looking forward to our walk.'
+        setChatItems((items) => items.map((chat) => chat.name === activeChat ? {
+          ...chat,
+          preview: reply,
+          time: 'now',
+          messages: [...chat.messages, { author: 'them', text: reply, time: 'now' }],
+        } : chat))
+      }, 650)
+    }
+    setScheduleSent(true)
+  }
+
+  function saveProfile(event) {
+    event.preventDefault()
+    const savedName = profileDraft.name.trim()
+    if (!savedName) {
+      showToast('Add your name before saving your profile.')
+      return
+    }
+    setProfileDraft((draft) => ({ ...draft, name: savedName }))
+    setProfileName(savedName)
+    setProfileSaved(true)
+    showToast('Your profile has been saved.')
+  }
+
+  function changeProfilePhoto(event) {
+    const file = event.target.files?.[0]
+    if (!file) return
+    setProfilePhoto(URL.createObjectURL(file))
+    setProfileVerified(false)
+    setProfileSaved(false)
+    event.target.value = ''
   }
 
   function completePhotoVerification() {
@@ -500,8 +602,8 @@ function App() {
         <div className="sidebar-bottom">
           <div className="sidebar-note"><Sparkles size={16} /><span>Good things happen<br />one step at a time.</span></div>
           <button type="button" className={`profile-shortcut ${activeTab === 'profile' ? 'active' : ''}`} onClick={() => chooseTab('profile')}>
-            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=96&h=96&q=80" alt="" />
-            <span><strong>Elena P.</strong><small>My profile</small></span><Settings2 size={17} />
+            <img src={profilePhoto} alt="" />
+            <span><strong>{profileName}</strong><small>My profile</small></span><Settings2 size={17} />
           </button>
         </div>
       </aside>
@@ -520,16 +622,16 @@ function App() {
           <div className="dashboard-grid today-dashboard">
             <section className="route-panel panel">
               <div className="step-target-control">
-                <div className="step-target-heading"><label htmlFor="daily-step-goal"><Zap size={15} /> Today’s step goal</label><div className="step-target-input"><button type="button" aria-label="Decrease step goal" onClick={() => setTargetSteps((value) => Math.max(2000, value - 500))}><Minus size={16} /></button><input id="daily-step-goal" type="number" min="2000" step="500" value={targetSteps} onChange={(event) => setTargetSteps(Math.max(2000, Number(event.target.value) || 2000))} /><button type="button" aria-label="Increase step goal" onClick={() => setTargetSteps((value) => value + 500)}><Plus size={16} /></button><span>steps</span></div></div>
-                <div className="return-control"><span><strong>Circular route</strong><small>{returnEnabled ? `${outboundSteps.toLocaleString()} out · ${returnSteps.toLocaleString()} back` : `${targetSteps.toLocaleString()} steps one way`}</small></span><button type="button" role="switch" aria-checked={returnEnabled} className={`return-switch ${returnEnabled ? 'on' : ''}`} onClick={() => setReturnEnabled((value) => !value)} aria-label="Circular route"><span /></button></div>
+                <div className="step-target-heading"><label htmlFor="daily-step-goal"><Zap size={15} /> Today’s step goal</label><div className="step-target-input"><button type="button" aria-label="Decrease step goal" disabled={walkStarted} onClick={() => setTargetSteps((value) => Math.max(2000, value - 500))}><Minus size={16} /></button><input id="daily-step-goal" type="number" min="2000" step="500" value={targetSteps} disabled={walkStarted} onChange={(event) => setTargetSteps(Math.max(2000, Number(event.target.value) || 2000))} /><button type="button" aria-label="Increase step goal" disabled={walkStarted} onClick={() => setTargetSteps((value) => value + 500)}><Plus size={16} /></button><span>steps</span></div></div>
+                <div className="return-control"><span><strong>Circular route</strong><small>{returnEnabled ? `${outboundSteps.toLocaleString()} out · ${returnSteps.toLocaleString()} back` : `${targetSteps.toLocaleString()} steps one way`}</small></span><button type="button" role="switch" aria-checked={returnEnabled} disabled={walkStarted} className={`return-switch ${returnEnabled ? 'on' : ''}`} onClick={() => setReturnEnabled((value) => !value)} aria-label="Circular route"><span /></button></div>
                 <small className="step-target-help">Minimum 2,000 steps · route updates to the closest match</small>
               </div>
               <div className="panel-heading route-heading"><div><div className="section-label"><span className="section-marker" /> TODAY’S LITTLE ADVENTURE</div><h2>{currentRoute.name}</h2><p className="route-area"><MapPin size={13} /> {currentRoute.area}</p></div><button className="text-button" type="button" onClick={() => chooseTab('routes')}>Change route <ChevronRight size={15} /></button></div>
               <div className="route-meta"><div className="route-stats"><span><Navigation size={15} /><strong>{plannedDistanceKm} km</strong><small>{returnEnabled ? 'loop distance' : 'one-way distance'}</small></span><span><Zap size={15} /><strong>{targetSteps.toLocaleString()}</strong><small>total steps</small></span><span><Clock3 size={15} /><strong>{plannedMinutes} min</strong><small>at your pace</small></span></div></div>
-              {walkStarted && <div className="route-progress-panel"><div className="route-progress-heading"><span>ROUTE PROGRESS</span><strong>{routeProgressSteps.toLocaleString()} / {targetSteps.toLocaleString()} steps</strong></div><div className="progress-track"><span style={{ width: `${Math.min(100, Math.round((routeProgressSteps / targetSteps) * 100))}%` }} /></div>{routeProgressSteps < targetSteps ? <button type="button" className="route-log-steps" onClick={logRouteProgress}><Plus size={14} /> Log 500 demo steps</button> : <span className="route-arrived"><Check size={14} /> Destination reached</span>}</div>}
+              {walkStarted && <div className="route-progress-panel"><div className="route-progress-heading"><span>ROUTE PROGRESS</span><strong>{routeProgressSteps.toLocaleString()} / {walkTargetSteps.toLocaleString()} steps</strong></div><div className="progress-track"><span style={{ width: `${Math.min(100, Math.round((routeProgressSteps / walkTargetSteps) * 100))}%` }} /></div>{routeProgressSteps < walkTargetSteps ? <button type="button" className="route-log-steps" onClick={logRouteProgress}><Plus size={14} /> Log 500 demo steps</button> : <span className="route-arrived"><Check size={14} /> Destination reached</span>}</div>}
               {walkStarted && currentRoute.luckyOffer && <div className={`lucky-route-alert ${luckyRedeemed ? 'redeemed' : ''}`} role="status"><Sparkles size={17} /><span><strong>{luckyRedeemed ? 'Lucky offer redeemed' : 'Lucky route offer ahead'}</strong><small>{luckyRedeemed ? currentRoute.luckyOffer.prize : `In ${currentRoute.luckyOffer.meters} meters at ${currentRoute.stop}: ${currentRoute.luckyOffer.prize}.`}</small></span>{!luckyRedeemed && <button type="button" onClick={() => setModal('lucky-offer')}>View code</button>}</div>}
-              <RouteMap shopName={currentRoute.stop} circular={returnEnabled} showPartnerStop={Boolean(currentRoute.luckyOffer)} />
-              <div className="route-start-wrap"><button type="button" className="primary-button start-button" onClick={handleWalkButton}>{walkStarted ? routeProgressSteps >= targetSteps ? <Check size={16} /> : <X size={16} /> : <Navigation size={16} />}{!walkStarted ? 'Start route' : routeProgressSteps >= targetSteps ? 'Complete route' : 'Finish route'}</button></div>
+              <RouteMap route={currentRoute} shopName={currentRoute.stop} circular={returnEnabled} showPartnerStop={Boolean(currentRoute.luckyOffer)} />
+              <div className="route-start-wrap"><button type="button" className="primary-button start-button" onClick={handleWalkButton}>{walkStarted ? routeProgressSteps >= walkTargetSteps ? <Check size={16} /> : <X size={16} /> : <Navigation size={16} />}{!walkStarted ? 'Start route' : routeProgressSteps >= walkTargetSteps ? 'Complete route' : 'Finish route'}</button></div>
               <section className="home-below-map">
                 <p className="walk-motivation">A little movement can change the whole shape of your day.</p>
                 <div className="goal-gifts">{promotions.map((offer) => <article className="goal-gift" key={offer.brand}><img src={`https://images.unsplash.com/${offer.image}?auto=format&fit=crop&w=240&h=180&q=80`} alt="" /><span><small>STREAK GOAL GIFT</small><strong>{offer.offer}</strong><em>{offer.brand}</em></span></article>)}</div>
@@ -547,7 +649,7 @@ function App() {
 
         </>}
 
-        {activeTab === 'routes' && <section className="subpage"><div className="subpage-heading"><div><p className="eyebrow">YOUR CITY, YOUR PACE</p><h1>Pick a way <em>through.</em></h1><p>Every route passes a local spot worth stopping for.</p></div><button type="button" className="filter-button"><Settings2 size={16} /> Preferences <ChevronDown size={14} /></button></div><div className="route-list">{routes.map((route, index) => <article className={`route-card ${selectedRoute === index ? 'route-card-selected' : ''}`} key={route.name}><div className={`route-card-map map-${route.color}`}><RouteMap compact shopName={route.stop} showPartnerStop={Boolean(route.luckyOffer)} /><span className="route-card-pin">{route.luckyOffer && <MapPin size={17} fill="currentColor" />}</span></div><div className="route-card-content"><div className="route-card-title"><div><span className="route-index">0{index + 1} / WALK</span>{route.luckyOffer && <span className="route-lucky-tag"><Sparkles size={12} /> LUCKY ROUTE</span>}<h2>{route.name}</h2><p><MapPin size={13} /> {route.area}</p></div>{selectedRoute === index && <span className="selected-tag"><Check size={12} /> SELECTED</span>}</div><div className="route-card-stats"><span><Navigation size={14} />{route.distance}</span><span><Zap size={14} />{route.steps} steps</span><span><Clock3 size={14} />{route.time}</span></div><div className="route-card-bottom"><span className="stop-note">{route.luckyOffer ? <><MapPin size={13} /> Offer stop: {route.stop}</> : <><MapPin size={13} /> Local stop included</>}</span><button type="button" className={selectedRoute === index ? 'secondary-button' : 'primary-button'} onClick={() => { setTargetSteps(Number(route.steps.replace(',', ''))); chooseTab('home'); showToast(`${route.name} is ready for your ${route.steps}-step goal.`) }}>{selectedRoute === index ? 'Your route' : 'Choose this route'} <ChevronRight size={15} /></button></div></div></article>)}</div><div className="route-disclaimer"><ShieldCheck size={17} /><span>Routes are a preview. Partner stores are hidden unless you can redeem an offer there. Lucky rewards and odds vary by sponsor.</span></div></section>}
+        {activeTab === 'routes' && <section className="subpage"><div className="subpage-heading"><div><p className="eyebrow">YOUR CITY, YOUR PACE</p><h1>Pick a way <em>through.</em></h1><p>Every route passes a local spot worth stopping for.</p></div><button type="button" className="filter-button" onClick={() => setModal('route-preferences')}><Settings2 size={16} /> Preferences <ChevronDown size={14} /></button></div><div className="route-list">{visibleRoutes.map((route) => { const index = routes.indexOf(route); return <article className={`route-card ${selectedRoute === index ? 'route-card-selected' : ''}`} key={route.name}><div className={`route-card-map map-${route.color}`}><RouteMap route={route} compact shopName={route.stop} showPartnerStop={Boolean(route.luckyOffer)} /><span className="route-card-pin">{route.luckyOffer && <MapPin size={17} fill="currentColor" />}</span></div><div className="route-card-content"><div className="route-card-title"><div><span className="route-index">0{index + 1} / WALK</span>{route.luckyOffer && <span className="route-lucky-tag"><Sparkles size={12} /> LUCKY ROUTE</span>}<h2>{route.name}</h2><p><MapPin size={13} /> {route.area}</p></div>{selectedRoute === index && <span className="selected-tag"><Check size={12} /> SELECTED</span>}</div><div className="route-card-stats"><span><Navigation size={14} />{route.distance}</span><span><Zap size={14} />{route.steps} steps</span><span><Clock3 size={14} />{route.time}</span></div><div className="route-card-bottom"><span className="stop-note">{route.luckyOffer ? <><MapPin size={13} /> Offer stop: {route.stop}</> : <><MapPin size={13} /> Local stop included</>}</span><button type="button" disabled={walkStarted} className={selectedRoute === index ? 'secondary-button' : 'primary-button'} onClick={() => { setTargetSteps(Number(route.steps.replace(',', ''))); chooseTab('home'); showToast(`${route.name} is ready for your ${route.steps}-step goal.`) }}>{walkStarted ? 'Walk in progress' : selectedRoute === index ? 'Your route' : 'Choose this route'} <ChevronRight size={15} /></button></div></div></article>})}</div><div className="route-disclaimer"><ShieldCheck size={17} /><span>Routes are a preview. Partner stores are hidden unless you can redeem an offer there. Lucky rewards and odds vary by sponsor.</span></div></section>}
 
         {activeTab === 'people' && ageAccess === 'verified' && (
           <section className="subpage people-page discover-page">
@@ -655,7 +757,7 @@ function App() {
         )}
 
         {activeTab === 'rewards' && streak > 0 && <div className="goal-lock-banner"><ShieldCheck size={18} /><span><strong>Your goal is locked</strong><small>Finish or lose this streak before choosing another goal.</small></span></div>}
-        {activeTab === 'rewards' && <section className="subpage rewards-page"><div className="subpage-heading"><div><p className="eyebrow">A LITTLE THANK-YOU FOR SHOWING UP</p><h1>Good things <em>add up.</em></h1><p>Choose a streak goal that feels right for you.</p></div><span className="lifetime-badge"><Zap size={16} /> {lifetimeSteps.toLocaleString()} lifetime steps</span></div><section className="goal-section"><div className="goal-heading"><div><span className="section-label"><span className="section-marker coral-marker" /> YOUR STREAK GOAL</span><h2>How often would you like to show up?</h2></div><button type="button" className="freeze-top-link" onClick={() => setModal('freeze')}><Pause size={14} /> Pause a day</button></div><div className="goal-options">{[{ days: 10, bonus: 15000, label: 'A fresh start', glyph: '✳' }, { days: 30, bonus: 55000, label: 'Finding a rhythm', glyph: '↗' }, { days: 50, bonus: 95000, label: 'A real ritual', glyph: '✴' }].map((option) => <button type="button" className={`goal-option ${goal === option.days ? 'goal-selected' : ''}`} key={option.days} onClick={() => { setGoal(option.days); showToast(`${option.days}-day goal selected.`) }}><span className="goal-glyph">{option.glyph}</span><span className="goal-days">{option.days}<small>days</small></span><span className="goal-label">{option.label}</span><span className="goal-bonus">+{option.bonus.toLocaleString()} <small>bonus steps</small></span>{goal === option.days && <span className="goal-check"><Check size={14} /></span>}</button>)}</div><div className="goal-progress-panel"><div><span className="section-label"><span className="section-marker" /> THIS GOAL</span><div className="goal-progress-main"><strong>{streak}<span> / {goal}</span></strong><span>consecutive days</span></div></div><div className="goal-progress-right"><div className="progress-track"><span style={{ width: `${progress}%` }} /></div><p>{goal - streak} more {goal - streak === 1 ? 'walk' : 'walks'} to earn <strong>+{rewardSteps.toLocaleString()} steps</strong></p></div></div><p className="reset-note"><ShieldCheck size={15} /> When you reach your goal, your streak steps reset and the bonus is added to your total.</p></section><section className="rewards-offers"><div className="offers-title"><div><p className="eyebrow">LOCAL LOVE</p><h2>Little perks around town.</h2></div><span className="unlocked-tag"><Check size={13} /> 1 UNLOCKED</span></div><div className="reward-offer-list">{promotions.map((offer, index) => <article className="reward-offer" key={offer.brand}><div className={`reward-offer-thumb ${offer.color}`}><img src={`https://images.unsplash.com/${offer.image}?auto=format&fit=crop&w=240&h=180&q=80`} alt="" /></div><div className="reward-offer-copy"><span className="offer-category">{offer.category}</span><strong>{offer.offer}</strong><small>{offer.brand} · {offer.note}</small></div><span className={`offer-status ${index === 0 ? 'status-locked' : 'status-progress'}`}>{index === 0 ? 'UNLOCKS AT 10 DAYS' : '4 DAYS TO GO'}</span><ChevronRight size={17} /></article>)}</div></section></section>}
+        {activeTab === 'rewards' && <section className="subpage rewards-page"><div className="subpage-heading"><div><p className="eyebrow">A LITTLE THANK-YOU FOR SHOWING UP</p><h1>Good things <em>add up.</em></h1><p>Choose a streak goal that feels right for you.</p></div><span className="lifetime-badge"><Zap size={16} /> {lifetimeSteps.toLocaleString()} lifetime steps</span></div><section className="goal-section"><div className="goal-heading"><div><span className="section-label"><span className="section-marker coral-marker" /> YOUR STREAK GOAL</span><h2>How often would you like to show up?</h2></div><button type="button" className="freeze-top-link" onClick={() => setModal('freeze')}><Pause size={14} /> Pause a day</button></div><div className="goal-options">{[{ days: 10, bonus: 15000, label: 'A fresh start', glyph: '✳' }, { days: 30, bonus: 55000, label: 'Finding a rhythm', glyph: '↗' }, { days: 50, bonus: 95000, label: 'A real ritual', glyph: '✴' }].map((option) => <button type="button" className={`goal-option ${goal === option.days ? 'goal-selected' : ''}`} key={option.days} onClick={() => { if (setGoal(option.days)) showToast(`${option.days}-day goal selected.`) }}><span className="goal-glyph">{option.glyph}</span><span className="goal-days">{option.days}<small>days</small></span><span className="goal-label">{option.label}</span><span className="goal-bonus">+{option.bonus.toLocaleString()} <small>bonus steps</small></span>{goal === option.days && <span className="goal-check"><Check size={14} /></span>}</button>)}</div><div className="goal-progress-panel"><div><span className="section-label"><span className="section-marker" /> THIS GOAL</span><div className="goal-progress-main"><strong>{streak}<span> / {goal}</span></strong><span>consecutive days</span></div></div><div className="goal-progress-right"><div className="progress-track"><span style={{ width: `${progress}%` }} /></div><p>{goal - streak} more {goal - streak === 1 ? 'walk' : 'walks'} to earn <strong>+{rewardSteps.toLocaleString()} steps</strong></p></div></div><p className="reset-note"><ShieldCheck size={15} /> When you reach your goal, your streak steps reset and the bonus is added to your total.</p></section><section className="rewards-offers"><div className="offers-title"><div><p className="eyebrow">LOCAL LOVE</p><h2>Little perks around town.</h2></div><span className="unlocked-tag"><Check size={13} /> {unlockedPerks} UNLOCKED</span></div><div className="reward-offer-list">{promotions.map((offer) => { const unlocked = streak >= offer.milestone; return <article className="reward-offer" key={offer.brand}><div className={`reward-offer-thumb ${offer.color}`}><img src={`https://images.unsplash.com/${offer.image}?auto=format&fit=crop&w=240&h=180&q=80`} alt="" /></div><div className="reward-offer-copy"><span className="offer-category">{offer.category}</span><strong>{offer.offer}</strong><small>{offer.brand} · {offer.note}</small></div><span className={`offer-status ${unlocked ? 'status-unlocked' : 'status-progress'}`}>{unlocked ? 'UNLOCKED' : `${offer.milestone - streak} DAYS TO GO`}</span><ChevronRight size={17} /></article>})}</div></section></section>}
 
         {activeTab === 'rewards' && <section className="subpage extra-rewards-page"><div className="offers-title"><div><p className="eyebrow">MORE WAYS TO CELEBRATE</p><h2>Perks for your bigger goals.</h2></div><span className="reward-count-label">{extraRewards.length} PARTNER GIFTS</span></div><div className="reward-offer-list">{extraRewards.map((reward) => <article className="reward-offer" key={`${reward.brand}-${reward.offer}`}><div className="reward-offer-thumb"><img src={`https://images.unsplash.com/${reward.image}?auto=format&fit=crop&w=240&h=180&q=80`} alt="" /></div><div className="reward-offer-copy"><span className="offer-category">{reward.category} · {reward.brand.toUpperCase()}</span><strong>{reward.offer}</strong><small>{reward.note}</small></div><span className="offer-status status-locked">{reward.milestone}-DAY GOAL</span></article>)}</div><p className="extra-rewards-note"><ShieldCheck size={14} /> Partner gifts vary. Available rewards can be collected in-store after completing the listed streak goal.</p></section>}
 
@@ -684,16 +786,16 @@ function App() {
               <section className="profile-card panel">
                 <div className="profile-cover"><span>ATHENS, GREECE <span>·</span> 37°58′N</span></div>
                 <div className="profile-avatar-row">
-                  <span className="profile-photo-wrap"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=180&h=180&q=85" alt="Elena's profile" />{profileVerified && <span className="verified-photo-badge" aria-label="Verified profile photo"><BadgeCheck size={20} fill="currentColor" /></span>}</span>
-                  <div className="profile-avatar-actions"><button type="button" className="secondary-button">Change photo</button><button type="button" className={`verify-photo-button ${profileVerified ? 'verified' : ''}`} onClick={() => setModal('verify-photo')} disabled={profileVerified}>{profileVerified ? <><BadgeCheck size={14} /> Photo verified</> : <><ShieldCheck size={14} /> Verify photo</>}</button></div>
+                  <span className="profile-photo-wrap"><img src={profilePhoto} alt={`${profileName}'s profile`} />{profileVerified && <span className="verified-photo-badge" aria-label="Verified profile photo"><BadgeCheck size={20} fill="currentColor" /></span>}</span>
+                  <div className="profile-avatar-actions"><input ref={photoInputRef} className="profile-photo-input" type="file" accept="image/*" onChange={changeProfilePhoto} /><button type="button" className="secondary-button" onClick={() => photoInputRef.current?.click()}>Change photo</button><button type="button" className={`verify-photo-button ${profileVerified ? 'verified' : ''}`} onClick={() => setModal('verify-photo')} disabled={profileVerified}>{profileVerified ? <><BadgeCheck size={14} /> Photo verified</> : <><ShieldCheck size={14} /> Verify photo</>}</button></div>
                 </div>
-                <form className="profile-form" onSubmit={(event) => { event.preventDefault(); setProfileSaved(true); showToast('Your profile has been saved.') }}>
+                <form className="profile-form" onSubmit={saveProfile}>
                   <div className="form-two">
-                    <label>Username<input defaultValue="Elena P." /></label>
-                    <label>Occupation<input defaultValue="Creative producer" /></label>
+                    <label>Username<input required value={profileDraft.name} onChange={(event) => { setProfileDraft((draft) => ({ ...draft, name: event.target.value })); setProfileSaved(false) }} /></label>
+                    <label>Occupation<input value={profileDraft.occupation} onChange={(event) => { setProfileDraft((draft) => ({ ...draft, occupation: event.target.value })); setProfileSaved(false) }} /></label>
                   </div>
-                  <label>Exact address <span className="optional-label">(used only to plan your routes)</span><input autoComplete="street-address" defaultValue="Pangrati, Athens" /></label>
-                  <label>Tell us a little about you<textarea defaultValue="Usually taking the scenic route. Into old bookstores, live music, my very opinionated cat, and finding the best freddo in Athens." rows="4" /></label>
+                  <label>Exact address <span className="optional-label">(used only to plan your routes)</span><input autoComplete="street-address" value={profileDraft.address} onChange={(event) => { setProfileDraft((draft) => ({ ...draft, address: event.target.value })); setProfileSaved(false) }} /></label>
+                  <label>Tell us a little about you<textarea value={profileDraft.bio} onChange={(event) => { setProfileDraft((draft) => ({ ...draft, bio: event.target.value })); setProfileSaved(false) }} rows="4" /></label>
                   <div className="profile-form-bottom">
                     <span><ShieldCheck size={15} /> Never shown on your profile or to matches.</span>
                     <button type="submit" className="primary-button">{profileSaved ? <><Check size={16} /> Saved</> : 'Save profile'}</button>
@@ -715,20 +817,21 @@ function App() {
         <footer className="site-footer"><span>kínesi<span className="wordmark-dot">.</span> <small>Made for the long way home.</small></span><span>ATHENS, GREECE <span>·</span> {currentYear}</span></footer>
       </main>
 
-      <nav className="mobile-nav" aria-label="Mobile navigation">{navItems.filter((item) => item.id !== 'messages').map(({ id, label, icon: Icon }) => <button type="button" key={id} className={`${id === 'home' ? 'home-nav' : ''} ${activeTab === id ? 'active' : ''}`} onClick={() => chooseTab(id)}><Icon size={19} /><span>{label}</span></button>)}<button type="button" className={activeTab === 'profile' ? 'active' : ''} onClick={() => chooseTab('profile')}><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=64&h=64&q=80" alt="" /><span>Profile</span></button></nav>
+      <nav className="mobile-nav" aria-label="Mobile navigation">{navItems.filter((item) => item.id !== 'messages').map(({ id, label, icon: Icon }) => <button type="button" key={id} className={`${id === 'home' ? 'home-nav' : ''} ${activeTab === id ? 'active' : ''}`} onClick={() => chooseTab(id)}><Icon size={19} /><span>{label}</span></button>)}<button type="button" className={activeTab === 'profile' ? 'active' : ''} onClick={() => chooseTab('profile')}><img src={profilePhoto} alt="" /><span>Profile</span></button></nav>
 
       {modal && <div className="modal-backdrop" onClick={closeModal}><section className={`modal-card ${modal === 'reward' ? 'reward-modal' : ''} ${modal === 'failed' ? 'failed-modal' : ''}`} role="dialog" aria-modal="true" onClick={(event) => event.stopPropagation()}>
         <button type="button" className="modal-close" aria-label="Close dialog" onClick={closeModal}><X size={18} /></button>
         {modal === 'streak' && <><div className="modal-icon streak-modal-icon"><Flame size={21} fill="currentColor" /></div><p className="eyebrow">YOUR WALKING RHYTHM</p><h2>{streak} day streak</h2><p className="modal-description">Your current goal is set to <strong>{goal} days</strong>. Keep going to unlock your bonus.</p><div className="streak-modal-progress"><div className="progress-caption"><span>DAY {streak} OF {goal}</span><strong>{goal - streak} TO GO</strong></div><div className="progress-track"><span style={{ width: `${progress}%` }} /></div><div className="streak-modal-reward"><Star size={15} fill="currentColor" /> +{rewardSteps.toLocaleString()} bonus steps</div></div><button type="button" className="primary-button modal-submit" onClick={() => { setFreezeReason(''); setFreezeMessage(''); setModal('freeze') }}><Pause size={15} /> Freeze this streak</button><button type="button" className="text-button modal-later" onClick={() => setModal('confirm-failure')}>End this goal</button></>}
         {modal === 'confirm-failure' && <><div className="modal-icon failed-modal-icon"><RefreshCw size={20} /></div><p className="eyebrow">END YOUR CURRENT CHALLENGE</p><h2>Are you sure?</h2><p className="modal-description">Ending this goal resets its progress. You won’t receive the goal bonus, and no remaining steps will carry into your next goal. Gifts you already unlocked stay secured.</p><div className="stop-route-actions"><button type="button" className="secondary-button" onClick={() => setModal('streak')}>Keep my goal</button><button type="button" className="stop-route-confirm" onClick={failGoal}>End goal</button></div></>}
         {modal === 'stop-route' && <><div className="modal-icon stop-route-icon"><Frown size={22} /></div><p className="eyebrow">ROUTE IN PROGRESS</p><h2>Are you sure you want to stop your route?</h2><p className="modal-description">Your {routeProgressSteps.toLocaleString()} route steps won’t count toward your total, and your streak won’t advance.</p><div className="stop-route-actions"><button type="button" className="secondary-button" onClick={() => setModal('')}>No, keep walking</button><button type="button" className="stop-route-confirm" onClick={confirmStopRoute}>Yes, stop route</button></div></>}
-        {modal === 'route-complete' && <div className="route-complete-content"><div className="fireworks-scene"><Sparkles size={25} /><PartyPopper size={32} /><Sparkles size={18} /></div><p className="eyebrow">YOU MADE IT</p><h2>Beautifully done!</h2><p className="modal-description">You completed your {targetSteps.toLocaleString()}-step route. Your steps have been added to your goal.</p><div className="route-complete-stats"><span><Flame size={16} /> {streak} day streak</span><span><Zap size={16} /> {goalSteps.toLocaleString()} goal steps</span></div><button type="button" className="primary-button modal-submit" onClick={() => setModal('')}>Keep going</button></div>}
+        {modal === 'route-complete' && <div className="route-complete-content"><div className="fireworks-scene"><Sparkles size={25} /><PartyPopper size={32} /><Sparkles size={18} /></div><p className="eyebrow">YOU MADE IT</p><h2>Beautifully done!</h2><p className="modal-description">You completed your {completedWalkSteps.toLocaleString()}-step route. Your steps have been added to your goal.</p><div className="route-complete-stats"><span><Flame size={16} /> {streak} day streak</span><span><Zap size={16} /> {goalSteps.toLocaleString()} goal steps</span></div><button type="button" className="primary-button modal-submit" onClick={() => setModal('')}>Keep going</button></div>}
         {modal === 'lucky-offer' && currentRoute.luckyOffer && <><div className="modal-icon lucky-modal-icon"><Sparkles size={20} /></div><p className="eyebrow">LUCKY ROUTE · {currentRoute.stop.toUpperCase()}</p><h2>{currentRoute.luckyOffer.prize}</h2><p className="modal-description">You’re about {currentRoute.luckyOffer.meters} meters from the store. Show this sponsor-funded code to the cashier.</p><div className="lucky-code-card"><small>YOUR REDEMPTION CODE</small><strong>{currentRoute.luckyOffer.code}</strong></div><p className="lucky-odds-note">{currentRoute.luckyOffer.chance}. One offer per eligible route; prizes may vary.</p><button type="button" className="primary-button modal-submit" onClick={() => { setLuckyRedeemed(true); setModal('') }}><Check size={15} /> Mark as redeemed</button></>}
-        {modal === 'verify-photo' && <><div className="modal-icon verify-modal-icon"><BadgeCheck size={21} /></div><p className="eyebrow">A SAFER WAY TO SAY HELLO</p><h2>Verify your profile photo.</h2><p className="modal-description">A full app would ask for a live selfie and securely compare it with your profile photo. Verified profiles show a checkmark to other walkers.</p><div className="verification-preview"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&h=120&q=85" alt="Current profile photo for the demo check" /><span><BadgeCheck size={18} /> Selfie check preview</span></div><p className="verification-demo-note">Prototype only: this button simulates the check and does not access your camera or verify identity.</p><button type="button" className="primary-button modal-submit" onClick={completePhotoVerification}><BadgeCheck size={16} /> Run demo verification</button></>}
-        {modal === 'freeze' && <><div className="modal-icon pause-modal-icon"><Pause size={20} /></div><p className="eyebrow">A DAY OFF IS PART OF THE PLAN</p><h2>Pause your streak.</h2><p className="modal-description">Life happens. Choose what’s up and we’ll keep your streak right where it is.</p><div className="freeze-options">{['Illness or injury', 'Rest day', 'I don’t have time', 'Bad weather'].map((reason) => <button type="button" key={reason} className={freezeReason === reason ? 'selected' : ''} onClick={() => { setFreezeReason(reason); setFreezeMessage('') }}><span className={`reason-dot ${freezeReason === reason ? 'checked' : ''}`}>{freezeReason === reason && <Check size={11} />}</span><span>{reason}</span>{reason === 'Bad weather' ? <small>Unlimited · forecast checked</small> : <small>{freezePasses[reason]} of 3 left</small>}</button>)}</div>{freezeMessage && <p className={`freeze-feedback ${freezeReason === 'Bad weather' ? 'freeze-error' : ''}`}>{freezeMessage}</p>}<button type="button" className="primary-button modal-submit" onClick={submitFreeze}><Pause size={15} /> Freeze today</button><p className="modal-footnote"><Sun size={13} /> Bad weather is checked against your local forecast.</p></>}
-        {modal === 'schedule' && <>{scheduleSent ? <><div className="modal-icon success-modal-icon"><Check size={21} /></div><p className="eyebrow">SOMETHING TO LOOK FORWARD TO</p><h2>Walk invite sent.</h2><p className="modal-description">We’ll let your match know and message you when they reply.</p><button type="button" className="primary-button modal-submit" onClick={() => setModal('')}>Lovely <Check size={15} /></button></> : <><div className="modal-icon schedule-modal-icon"><CalendarDays size={20} /></div><p className="eyebrow">MAKE A LITTLE PLAN</p><h2>Schedule a walk.</h2><p className="modal-description">Pick a time and we’ll find a lovely route for the two of you.</p><div className="schedule-form"><label>DAY<input type="date" defaultValue="2026-05-20" /></label><label>TIME<input type="time" defaultValue="10:30" /></label><label>YOUR WALK<select defaultValue="3200"><option value="3200">Around 3,200 steps · 2.4 km</option><option value="5100">Around 5,100 steps · 3.8 km</option><option value="7000">Around 7,000 steps · 5.2 km</option></select></label></div><div className="meeting-note"><MapPin size={16} /><span><strong>We’ll pick a meeting point</strong><small>Somewhere easy to find, near both of you.</small></span></div><button type="button" className="primary-button modal-submit" onClick={() => setScheduleSent(true)}><CalendarDays size={15} /> Send walk invite</button></>}</>}
-        {modal === 'match' && <><div className="match-spark">✳</div><p className="eyebrow">A LITTLE ATHENS MAGIC</p><h2>Well, hello <em>{matchedPerson.name}.</em></h2><p className="modal-description">You both want the long way home. Say hello, or make a plan for a walk.</p><div className="match-avatars"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&h=120&q=80" alt="Elena" /><Heart size={19} fill="currentColor" /><img src={`https://images.unsplash.com/${matchedPerson.image}?auto=format&fit=crop&w=120&h=120&q=80`} alt={matchedPerson.name} /></div><button type="button" className="primary-button modal-submit" onClick={() => { setModal('schedule'); setScheduleSent(false) }}><CalendarDays size={15} /> Schedule a walk</button><button type="button" className="text-button match-dismiss" onClick={() => { setModal(''); chooseTab('messages') }}><MessageCircle size={15} /> Say hello in messages</button></>}
-        {modal === 'reward' && <><div className="fireworks-scene reward-fireworks" aria-hidden="true"><Sparkles size={25} /><PartyPopper size={32} /><Sparkles size={18} /></div><p className="eyebrow">YOU SHOWED UP FOR YOU</p><h2>{goal} days, <em>beautifully done.</em></h2><p className="modal-description">Congratulations! You’ve successfully completed your goal! As a reward, you’ve unlocked the following gifts: {goalCompletion?.gifts.map((gift) => gift.name).join(', ') || 'No new gifts'}. Additionally, {goalCompletion?.remainingSteps.toLocaleString() || '0'} remaining steps will be transferred to your next goal.</p>{goalCompletion?.gifts.map((gift) => <p className="gift-unlock-message" key={gift.id}>Congratulations! You’ve unlocked a new gift: {gift.name}. Enjoy your reward!</p>)}<p className="modal-footnote">Start a new goal now to keep these remaining steps. If you leave without starting one, they’ll be lost.</p><div className="bonus-stamp"><Sparkles size={20} /><strong>+{rewardSteps.toLocaleString()}</strong><span>BONUS STEPS</span></div><GoalPicker onChoose={chooseNextGoal} /><button type="button" className="text-button modal-later" onClick={() => { closeModal(); chooseTab('rewards') }}>Choose later <ArrowUpRight size={14} /></button></>}
+        {modal === 'verify-photo' && <><div className="modal-icon verify-modal-icon"><BadgeCheck size={21} /></div><p className="eyebrow">A SAFER WAY TO SAY HELLO</p><h2>Verify your profile photo.</h2><p className="modal-description">A full app would ask for a live selfie and securely compare it with your profile photo. Verified profiles show a checkmark to other walkers.</p><div className="verification-preview"><img src={profilePhoto} alt={`Current profile photo for ${profileName}`} /><span><BadgeCheck size={18} /> Selfie check preview</span></div><p className="verification-demo-note">Prototype only: this button simulates the check and does not access your camera or verify identity.</p><button type="button" className="primary-button modal-submit" onClick={completePhotoVerification}><BadgeCheck size={16} /> Run demo verification</button></>}
+        {modal === 'route-preferences' && <><div className="modal-icon schedule-modal-icon"><Settings2 size={20} /></div><p className="eyebrow">MAKE IT YOUR KIND OF WALK</p><h2>Route preferences.</h2><p className="modal-description">Choose a distance and we’ll show routes that fit.</p><label className="route-preference-field">PREFERRED DISTANCE<select value={routeDistancePreference} onChange={(event) => setRouteDistancePreference(event.target.value)}><option value="any">Any distance</option><option value="short">Short · up to 3 km</option><option value="medium">Medium · 3–5 km</option><option value="long">Long · over 5 km</option></select></label><button type="button" className="primary-button modal-submit" onClick={() => setModal('')}>Show matching routes <Check size={15} /></button></>}
+        {modal === 'freeze' && <><div className="modal-icon pause-modal-icon"><Pause size={20} /></div><p className="eyebrow">A DAY OFF IS PART OF THE PLAN</p><h2>Pause your streak.</h2><p className="modal-description">Life happens. Choose what’s up and we’ll keep your streak right where it is.</p><div className="freeze-options">{['Illness or injury', 'Rest day', 'I don’t have time', 'Bad weather'].map((reason) => <button type="button" key={reason} className={freezeReason === reason ? 'selected' : ''} onClick={() => { setFreezeReason(reason); setFreezeMessage('') }}><span className={`reason-dot ${freezeReason === reason ? 'checked' : ''}`}>{freezeReason === reason && <Check size={11} />}</span><span>{reason}</span>{reason === 'Bad weather' ? <small>Unlimited · forecast checked</small> : <small>{freezePasses[reason]} of 3 left</small>}</button>)}</div>{freezeMessage && <p className="freeze-feedback">{freezeMessage}</p>}<button type="button" className="primary-button modal-submit" onClick={submitFreeze}><Pause size={15} /> Freeze today</button><p className="modal-footnote"><Sun size={13} /> Bad weather is checked against your local forecast.</p></>}
+        {modal === 'schedule' && <>{scheduleSent ? <><div className="modal-icon success-modal-icon"><Check size={21} /></div><p className="eyebrow">SOMETHING TO LOOK FORWARD TO</p><h2>Walk invite sent.</h2><p className="modal-description">Your invite was added to the chat with {activeChat || matchedPerson.name}.</p><button type="button" className="primary-button modal-submit" onClick={() => setModal('')}>Lovely <Check size={15} /></button></> : <><div className="modal-icon schedule-modal-icon"><CalendarDays size={20} /></div><p className="eyebrow">MAKE A LITTLE PLAN</p><h2>Schedule a walk.</h2><p className="modal-description">Pick a time and we’ll find a lovely route for the two of you.</p><div className="schedule-form"><label>DAY<input type="date" value={scheduleDate} onChange={(event) => setScheduleDate(event.target.value)} /></label><label>TIME<input type="time" value={scheduleTime} onChange={(event) => setScheduleTime(event.target.value)} /></label><label>YOUR WALK<select value={scheduleRouteSteps} onChange={(event) => setScheduleRouteSteps(event.target.value)}><option value="3200">Around 3,200 steps · 2.4 km</option><option value="5100">Around 5,100 steps · 3.8 km</option><option value="7000">Around 7,000 steps · 5.2 km</option></select></label></div><div className="meeting-note"><MapPin size={16} /><span><strong>We’ll pick a meeting point</strong><small>Somewhere easy to find, near both of you.</small></span></div><button type="button" className="primary-button modal-submit" onClick={sendWalkInvite}><CalendarDays size={15} /> Send walk invite</button></>}</>}
+        {modal === 'match' && <><div className="match-spark">✳</div><p className="eyebrow">A LITTLE ATHENS MAGIC</p><h2>Well, hello <em>{matchedPerson.name}.</em></h2><p className="modal-description">You both want the long way home. Say hello, or make a plan for a walk.</p><div className="match-avatars"><img src={profilePhoto} alt={profileName} /><Heart size={19} fill="currentColor" /><img src={`https://images.unsplash.com/${matchedPerson.image}?auto=format&fit=crop&w=120&h=120&q=80`} alt={matchedPerson.name} /></div><button type="button" className="primary-button modal-submit" onClick={startScheduleWithMatch}><CalendarDays size={15} /> Schedule a walk</button><button type="button" className="text-button match-dismiss" onClick={() => { setModal(''); chooseTab('messages') }}><MessageCircle size={15} /> Say hello in messages</button></>}
+        {modal === 'reward' && <><div className="fireworks-scene reward-fireworks" aria-hidden="true"><Sparkles size={25} /><PartyPopper size={32} /><Sparkles size={18} /></div><p className="eyebrow">YOU SHOWED UP FOR YOU</p><h2>{goal} days, <em>beautifully done.</em></h2><p className="modal-description">You completed your {completedWalkSteps.toLocaleString()}-step walk and your {goal}-day goal. As a reward, you’ve unlocked the following gifts: {goalCompletion?.gifts.map((gift) => gift.name).join(', ') || 'No new gifts'}. Additionally, {goalCompletion?.remainingSteps.toLocaleString() || '0'} remaining steps will be transferred to your next goal.</p>{goalCompletion?.gifts.map((gift) => <p className="gift-unlock-message" key={gift.id}>Congratulations! You’ve unlocked a new gift: {gift.name}. Enjoy your reward!</p>)}<p className="modal-footnote">Start a new goal now to keep these remaining steps. If you leave without starting one, they’ll be lost.</p><div className="bonus-stamp"><Sparkles size={20} /><strong>+{rewardSteps.toLocaleString()}</strong><span>BONUS STEPS</span></div><GoalPicker onChoose={chooseNextGoal} /><button type="button" className="text-button modal-later" onClick={() => { closeModal(); chooseTab('rewards') }}>Choose later <ArrowUpRight size={14} /></button></>}
         {modal === 'failed' && <><div className="modal-icon failed-modal-icon"><RefreshCw size={20} /></div><p className="eyebrow">A FRESH START IS STILL A START</p><h2>Your streak ended.</h2><p className="modal-description">Unfortunately, you didn’t reach your goal this time. Don’t give up! Try again with your next challenge!</p><p className="next-goal-label">CHOOSE YOUR NEXT GOAL</p><GoalPicker onChoose={chooseNextGoal} /><button type="button" className="text-button modal-later" onClick={closeModal}>Maybe later</button></>}
       </section></div>}
       {toast && <div className="toast-message"><Check size={16} /> {toast}</div>}
