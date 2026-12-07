@@ -42,7 +42,7 @@ const routes = [
 ]
 
 const people = [
-  { name: 'Nina', age: 27, detail: 'Ceramicist · Plaka', bio: 'Looking for the long way home, always.', image: 'photo-1488426862026-3ee34a7d66df', interests: ['Slow mornings', 'Dogs', 'Jazz'] },
+  { name: 'Nina', age: 27, detail: 'Ceramicist · Plaka', bio: 'Looking for the long way home, always.', image: 'photo-1517841905240-472988babdf9', interests: ['Slow mornings', 'Dogs', 'Jazz'] },
   { name: 'Alex', age: 29, detail: 'Architect · Pangrati', bio: 'I know a shortcut, but let’s not take it.', image: 'photo-1500648767791-00dcc994a43e', interests: ['Architecture', 'Coffee', 'Hikes'] },
   { name: 'Maya', age: 26, detail: 'Researcher · Exarchia', bio: 'Collecting bookstores and steps.', image: 'photo-1531123897727-8f129e1688ce', interests: ['Books', 'Cats', 'Live music'] },
 ]
@@ -239,10 +239,10 @@ function App() {
     if (routeDistancePreference === 'long') return distance > 5
     return true
   })
-  const outboundSteps = returnEnabled ? Math.ceil(targetSteps / 2) : targetSteps
-  const returnSteps = returnEnabled ? targetSteps - outboundSteps : 0
-  const plannedDistanceKm = (targetSteps / 1300).toFixed(1)
-  const plannedMinutes = Math.max(15, Math.round(targetSteps / 100))
+  const outboundSteps = returnEnabled ? Math.ceil(routeSelectionSteps / 2) : routeSelectionSteps
+  const returnSteps = returnEnabled ? routeSelectionSteps - outboundSteps : 0
+  const plannedDistanceKm = (routeSelectionSteps / 1300).toFixed(1)
+  const plannedMinutes = Math.max(15, Math.round(routeSelectionSteps / 100))
   const viewerAge = birthDate ? calculateAge(birthDate) : 28
   const viewerAgeGroup = ageGroupFor(viewerAge)
   const discoverPeople = discoverCandidates.filter((person) => person.distanceKm <= MAX_DISCOVER_DISTANCE_KM && ageGroupFor(person.age) === viewerAgeGroup)
@@ -275,7 +275,7 @@ function App() {
 
   function setGoal(nextGoal) {
     if (streak > 0) {
-      showToast(`Your ${goal}-day goal is locked until this streak ends.`)
+      showToast(`Your ${goal}-day goal is already in progress. Finish or end it before choosing another goal.`)
       return false
     }
     setGoalValue(nextGoal)
@@ -400,12 +400,10 @@ function App() {
     }
     if (freezeReason === 'Bad weather') {
       setStreakFrozen(true)
-      setFreezeMessage('Forecast checked. Your streak is safely paused for today.')
-      setTimeout(() => {
-        setModal('')
-        setFreezeMessage('')
-        setFreezeReason('')
-      }, 1400)
+      setModal('')
+      setFreezeMessage('')
+      setFreezeReason('')
+      showToast('Forecast checked. Your streak is safely paused for today.')
       return
     }
     const remainingPasses = freezePasses[freezeReason]
@@ -627,7 +625,7 @@ function App() {
                 <small className="step-target-help">Minimum 2,000 steps · route updates to the closest match</small>
               </div>
               <div className="panel-heading route-heading"><div><div className="section-label"><span className="section-marker" /> TODAY’S LITTLE ADVENTURE</div><h2>{currentRoute.name}</h2><p className="route-area"><MapPin size={13} /> {currentRoute.area}</p></div><button className="text-button" type="button" onClick={() => chooseTab('routes')}>Change route <ChevronRight size={15} /></button></div>
-              <div className="route-meta"><div className="route-stats"><span><Navigation size={15} /><strong>{plannedDistanceKm} km</strong><small>{returnEnabled ? 'loop distance' : 'one-way distance'}</small></span><span><Zap size={15} /><strong>{targetSteps.toLocaleString()}</strong><small>total steps</small></span><span><Clock3 size={15} /><strong>{plannedMinutes} min</strong><small>at your pace</small></span></div></div>
+              <div className="route-meta"><div className="route-stats"><span><Navigation size={15} /><strong>{plannedDistanceKm} km</strong><small>{returnEnabled ? 'loop distance' : 'one-way distance'}</small></span><span><Zap size={15} /><strong>{routeSelectionSteps.toLocaleString()}</strong><small>total steps</small></span><span><Clock3 size={15} /><strong>{plannedMinutes} min</strong><small>at your pace</small></span></div></div>
               {walkStarted && <div className="route-progress-panel"><div className="route-progress-heading"><span>ROUTE PROGRESS</span><strong>{routeProgressSteps.toLocaleString()} / {walkTargetSteps.toLocaleString()} steps</strong></div><div className="progress-track"><span style={{ width: `${Math.min(100, Math.round((routeProgressSteps / walkTargetSteps) * 100))}%` }} /></div>{routeProgressSteps < walkTargetSteps ? <button type="button" className="route-log-steps" onClick={logRouteProgress}><Plus size={14} /> Log 500 demo steps</button> : <span className="route-arrived"><Check size={14} /> Destination reached</span>}</div>}
               {walkStarted && currentRoute.luckyOffer && <div className={`lucky-route-alert ${luckyRedeemed ? 'redeemed' : ''}`} role="status"><Sparkles size={17} /><span><strong>{luckyRedeemed ? 'Lucky offer redeemed' : 'Lucky route offer ahead'}</strong><small>{luckyRedeemed ? currentRoute.luckyOffer.prize : `In ${currentRoute.luckyOffer.meters} meters at ${currentRoute.stop}: ${currentRoute.luckyOffer.prize}.`}</small></span>{!luckyRedeemed && <button type="button" onClick={() => setModal('lucky-offer')}>View code</button>}</div>}
               <RouteMap route={currentRoute} shopName={currentRoute.stop} circular={returnEnabled} showPartnerStop={Boolean(currentRoute.luckyOffer)} />
